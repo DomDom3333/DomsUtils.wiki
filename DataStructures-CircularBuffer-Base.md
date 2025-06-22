@@ -1,8 +1,9 @@
 # CircularBuffer
 
-A fixed-size circular buffer optimized for constant time enqueue and dequeue operations. Capacity must be a power of two which allows wrap around using bit masks.
+A fixed-size circular buffer optimized for constant time enqueue and dequeue operations.
 
 ## Key Members
+
 - `TryEnqueue(item)` – attempts to add an item if space is available.
 - `EnqueueOverwrite(item)` – adds an item, overwriting the oldest when full.
 - `TryDequeue(out item)` – removes the oldest element.
@@ -11,6 +12,7 @@ A fixed-size circular buffer optimized for constant time enqueue and dequeue ope
 - `GetEnumerator()` – allocation-free enumerator over contents.
 
 ## Example
+
 ```csharp
 using DomsUtils.DataStructures.CircularBuffer.Base;
 
@@ -25,3 +27,4 @@ if (buffer.TryPeek(out int head))
 while (buffer.TryDequeue(out int value))
     Console.WriteLine(value);
 ```
+
